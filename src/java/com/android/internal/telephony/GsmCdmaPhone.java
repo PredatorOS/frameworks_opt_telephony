@@ -1266,8 +1266,9 @@ public class GsmCdmaPhone extends Phone {
                  ", isOutgoingImsVoiceAllowed=" + isOutgoingImsVoiceAllowed() +
                  ", enable_allow_PS_attached_dial=" + (Settings.Global.getInt(
                  mContext.getContentResolver(), "enable_allow_PS_attached_dial", 1) == 1) +
-                 ", serviceState=" + (mImsPhone.getServiceState().getState() ==
-                 ServiceState.STATE_OUT_OF_SERVICE));
+                 ", serviceState=" + (mImsPhone != null
+                         && mImsPhone.getServiceState().getState()
+                                 == ServiceState.STATE_OUT_OF_SERVICE));
         return isImsUseEnabled()
                 && mImsPhone != null
                 && isOutgoingImsVoiceAllowed()
